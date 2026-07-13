@@ -1,0 +1,14 @@
+# libFuzzer target: /mayhem/fuzz_q3vm is compiled with -fsanitize=fuzzer. `libfuzzer: true` tells
+# Mayhem to drive it as a libFuzzer harness (the engine delivers inputs) — without it Mayhem starts
+# 0 workers and the run dies. Target name kept as `q3vm` to preserve the historical run history
+# (the upstream target was the `q3vm @@` file-input CLI over the same VM_Create/VM_Call code path).
+project: q3vm
+target: q3vm
+
+cmds:
+  - cmd: /mayhem/fuzz_q3vm
+    libfuzzer: true
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/q3vm/testsuite
